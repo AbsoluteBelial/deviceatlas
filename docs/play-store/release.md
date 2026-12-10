@@ -20,7 +20,7 @@ Play 测试包通过 Play 安装链接发给测试人员，本机亦可用 App B
 
 从 [隐私政策 HTML](privacy-policy.html) 或 [Markdown 源稿](privacy-policy.md) 开始，替换 `{{DEVELOPER_NAME}}`、`{{CONTACT_EMAIL}}`、`{{EFFECTIVE_DATE}}`。开发者名称与 Play 商店身份保持一致，邮箱使用可收件的地址。
 
-[DeviceAtlas 隐私政策](https://absolutebelial.github.io/io.github.absolutebelial.deviceatlas/privacy-policy.html) 由 GitHub Pages 的 `gh-pages` 分支根目录发布。Play 版默认在应用设置中打开该地址。将同一地址填写到 Play Console 的「隐私政策」字段。如需覆盖构建时的默认地址，可设置 `ATLAS_PLAY_PRIVACY_POLICY_URL`。更新页面后，用无登录浏览器核对中英文内容、日期和联系邮箱。[GitHub Pages 发布源](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) · [Google Play 用户数据政策](https://support.google.com/googleplay/android-developer/answer/10144311)
+[DeviceAtlas 隐私政策](https://absolutebelial.github.io/deviceatlas/privacy-policy.html) 由 GitHub Pages 的 `gh-pages` 分支根目录发布。Play 版默认在应用设置中打开该地址。将同一地址填写到 Play Console 的「隐私政策」字段。如需覆盖构建时的默认地址，可设置 `ATLAS_PLAY_PRIVACY_POLICY_URL`。更新页面后，用无登录浏览器核对中英文内容、日期和联系邮箱。[GitHub Pages 发布源](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) · [Google Play 用户数据政策](https://support.google.com/googleplay/android-developer/answer/10144311)
 
 ## 上传密钥与发版命令
 

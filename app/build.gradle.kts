@@ -23,7 +23,7 @@ val packageName = when (atlasDistribution) {
 val privacyPolicyUrl = when (atlasDistribution) {
     "play" -> providers.gradleProperty("ATLAS_PLAY_PRIVACY_POLICY_URL")
         .orElse(providers.environmentVariable("ATLAS_PLAY_PRIVACY_POLICY_URL"))
-        .orElse("https://absolutebelial.github.io/$atlasPlayApplicationId/privacy-policy.html").get()
+        .orElse("https://absolutebelial.github.io/deviceatlas/privacy-policy.html").get()
     "play-preview" -> "https://example.invalid/deviceatlas-privacy"
     else -> ""
 }

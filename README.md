@@ -37,7 +37,7 @@ Debug APK 输出到 `app/build/outputs/apk/debug/`，由 Android 构建工具使
 
 诊断数据主要用于本机显示和生成用户主动请求的报告。Play 版在用户确认检测后查询第三方 IP 服务并发起网络质量探测。侧载版进入网络页时可自动发起网络检测。Play 版使用前台定位权限，设备坐标在本机显示，用户选择地图操作时才交给地图应用。侧载版还可通过系统地理编码器查询位置名称。
 
-报告默认遮盖公网 IP，并将设备坐标舍入至小数点后两位。设备型号、城市和运营商仍可能出现在报告中，请在分享前检查内容。Play 版数据处理细节见 [公开隐私政策](https://absolutebelial.github.io/io.github.absolutebelial.deviceatlas/privacy-policy.html)。
+报告默认遮盖公网 IP，并将设备坐标舍入至小数点后两位。设备型号、城市和运营商仍可能出现在报告中，请在分享前检查内容。Play 版数据处理细节见 [公开隐私政策](https://absolutebelial.github.io/deviceatlas/privacy-policy.html)。
 
 ## 许可协议
 
