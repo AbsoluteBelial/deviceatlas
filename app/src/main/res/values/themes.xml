@@ -1,0 +1,12 @@
+<resources>
+    <color name="startup_background">#F5F7F8</color>
+    <style name="Theme.DeviceAtlas.Base" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/startup_background</item>
+        <item name="android:statusBarColor">@color/startup_background</item>
+        <item name="android:navigationBarColor">@color/startup_background</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:forceDarkAllowed">false</item>
+    </style>
+    <style name="Theme.DeviceAtlas" parent="Theme.DeviceAtlas.Base" />
+</resources>

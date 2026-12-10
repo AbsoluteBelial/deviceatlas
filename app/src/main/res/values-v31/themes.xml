@@ -1,0 +1,6 @@
+<resources>
+    <style name="Theme.DeviceAtlas" parent="Theme.DeviceAtlas.Base">
+        <item name="android:windowSplashScreenBackground">@color/startup_background</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
+    </style>
+</resources>

@@ -1,0 +1,52 @@
+===SECTION:DF===
+/dev/block/dm-0       2097152  1887436    209716  90% /
+/dev/block/dm-42    468713472 195035136 273678336  42% /data
+/dev/block/dm-42    468713472 195035136 273678336  42% /mnt/pass_through/0/emulated
+/dev/block/dm-5       4194304  3984588    209716  95% /system_ext
+/dev/block/dm-6       6291456  5767168    524288  92% /product
+/dev/block/dm-7       2621440  2411724    209716  92% /vendor
+/dev/block/dm-8       1048576   943718    104858  90% /odm
+tmpfs                    4096      128      3968   4% /data_tiny_skip
+/dev/block/dm-9       1048576   524288    524288  50% /metadata
+===SECTION:UFS===
+scheduler=none [mq-deadline] kyber
+read_ahead_kb=128
+iostats=0
+===SECTION:NET===
+tcp_cc=bbr
+tcp_tfo=3
+hosts_lines=48210
+===SECTION:DISPLAY===
+dc_dim=1
+high_touch=1
+===SECTION:SYSROOT===
+kernel=6.1.115-android14-11-g1a2b3c4d
+selinux=Enforcing
+real_patch=2025-12-05
+vendor_patch=2025-11-05
+apatch_ver=11039
+kpm_list=example-one.kpm,example-two.kpm
+denylist_enforce=1
+hma_err=0
+keybox_exists=1
+bt_offload=sbc-aac-aptx-aptxhd-ldac
+===SECTION:MODULES===
+Example Module (v1.0.0)
+Demo Module (v2.0.0)
+Sample Module (v3.0.0)
+===SECTION:APPOPS===
+OP:FINE_LOCATION
+  Package com.example.services:
+    Access: [fgsvc-s]2000-01-01 22:14:05.123 (-12m) duration=+1s200ms
+  Package com.atlas.deviceinfo:
+    Access: [top-s]2000-01-01 22:25:10.456 (-1m) duration=+350ms
+OP:CAMERA
+  Package com.example.camera:
+    Access: [top-s]2000-01-01 20:10:00.000 (-2h) duration=+15s
+OP:RECORD_AUDIO
+  Package com.example.recorder:
+    Access: [fgsvc-s]2000-01-01 22:26:01.000 (-10s) duration=+8s
+OP:READ_CLIPBOARD
+  Package com.example.keyboard:
+    Access: [top-s]2000-01-01 22:24:55.999 (-2m)
+    Access: [top-s]2000-01-01 22:20:00.000 (-6m)

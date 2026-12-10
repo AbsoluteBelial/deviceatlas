@@ -1,0 +1,57 @@
+===SECTION:CPU_STAT===
+cpu  182340 12940 98420 4820120 14200 0 8420 0 0 0
+===SECTION:CPU_FREQ===
+0|1497600|556800|2265600|walt
+1|1497600|556800|2265600|walt
+2|1958400|633600|2956800|walt
+3|1958400|633600|2956800|walt
+4|2188800|633600|3148800|walt
+5|2188800|633600|3148800|walt
+6|2188800|633600|3148800|walt
+7|2592000|806400|3302400|walt
+===SECTION:GPU===
+gpuclk=440000000
+max_gpuclk=903000000
+min_pwrlevel=0
+max_pwrlevel=7
+throttling=0
+===SECTION:MEMINFO===
+MemTotal:       15638400 kB
+MemAvailable:    7819200 kB
+Cached:          3145728 kB
+SwapTotal:       8388608 kB
+SwapFree:        4194304 kB
+===SECTION:ZRAM===
+disksize=8589934592
+mm_stat=4294967296 1431655765 1500000000 0 1600000000 0 0 0
+comp_algorithm=lzo lzo-rle [lz4] zstd
+swappiness=100
+vfs_cache_pressure=100
+===SECTION:THERMAL===
+skin-msm-therm|34200
+battery|32800
+cpu-0-0-0|41500
+cpu-1-0-0|46800
+cpu-1-3-0|51200
+cpuss-0|49100
+gpuss-0|43900
+ddr|38400
+ufs-0|36700
+wlan|35100
+modem-0|37200
+===SECTION:BATTERY===
+current_now=-485000
+voltage_now=4120000
+temp=328
+status=Discharging
+cycle_count=142
+battery_soh=97
+battery_fcc=5240
+mmi_charging_enable=1
+charge_guard=1
+===SECTION:TOP_PROCS===
+ 1245 412672  8.4 com.android.systemui
+ 2981 263168  3.2 /system/bin/surfaceflinger
+ 8842 184320  1.5 com.atlas.deviceinfo
+ 4012 131072  0.9 com.google.android.gms
+ 1024  98304  0.4 vendor.qti.hardware.display.composer-service

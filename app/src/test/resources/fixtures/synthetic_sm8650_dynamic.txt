@@ -1,0 +1,49 @@
+===SECTION:CPU_STAT===
+cpu  95000 1200 57000 2200000 4300 0 3300 0 0 0
+===SECTION:CPU_FREQ===
+0|1190400|556800|2265600|walt
+1|1305600|556800|2265600|walt
+2|1728000|633600|3148800|walt
+3|1804800|633600|3148800|walt
+4|1843200|633600|3148800|walt
+5|1574400|633600|2956800|walt
+6|1651200|633600|2956800|walt
+7|2275200|806400|3302400|walt
+===SECTION:GPU===
+gpuclk=260000000
+max_gpuclk=903000000
+min_pwrlevel=11
+max_pwrlevel=0
+throttling=0
+===SECTION:MEMINFO===
+MemTotal:       12582912 kB
+MemAvailable:    7340032 kB
+Cached:          2097152 kB
+===SECTION:ZRAM===
+disksize=4294967296
+mm_stat=2147483648 1073741824 1200000000 0 1400000000 0 0 0
+comp_algorithm=lzo lzo-rle lz4 [zstd]
+swappiness=8
+vfs_cache_pressure=100
+===SECTION:THERMAL===
+skin-msm-therm|30250
+battery|30900
+cpu-0-0-0|39900
+cpu-1-0-0|43600
+gpuss-0|41500
+ddr|37900
+ufs-0|35200
+===SECTION:BATTERY===
+current_now=-240000
+voltage_now=4200000
+temp=310
+status=Discharging
+cycle_count=120
+battery_soh=90
+battery_fcc=4800
+===SECTION:TOP_PROCS===
+ 500 262144  7.1 system_server
+ 510 229376  4.1 com.example.home
+ 521 163840  3.0 com.example.player
+ 532 131072  1.1 com.example.reader
+ 543  98304  0.7 com.example.timer

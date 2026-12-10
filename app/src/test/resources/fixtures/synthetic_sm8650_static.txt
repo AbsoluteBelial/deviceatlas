@@ -1,0 +1,9 @@
+===SECTION:DF===
+Filesystem           1K-blocks      Used Available Use% Mounted on
+/dev/block/dm-0        3145728   2097152   1048576  67% /
+/dev/block/dm-4     1006632960 125829120 880803840  13% /data
+/dev/block/dm-4     1006632960 125829120 880803840  13% /mnt/pass_through/10/emulated
+/dev/block/dm-5        4194304   3145728   1048576  75% /system_ext
+/dev/block/dm-6        6291456   4194304   2097152  67% /product
+/dev/block/dm-7        3145728   2097152   1048576  67% /vendor
+/dev/block/dm-8        1048576    524288    524288  50% /odm
