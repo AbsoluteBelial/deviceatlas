@@ -10,7 +10,7 @@ plugins {
 val atlasVersionCode = 5
 val atlasVersionName = "2.2.0"
 val atlasLegacyApplicationId = "com.atlas.deviceinfo"
-val atlasPlayApplicationId = "com.lindsaymarshallwwsw.deviceatlas"
+val atlasPlayApplicationId = "io.github.absolutebelial.deviceatlas"
 val atlasPreviewApplicationId = "com.example.deviceatlas.preview"
 val atlasDistribution = providers.gradleProperty("atlasDistribution").orElse("apk").get()
 require(atlasDistribution in setOf("apk", "play", "play-preview")) { "Invalid atlasDistribution" }
@@ -22,7 +22,8 @@ val packageName = when (atlasDistribution) {
 }
 val privacyPolicyUrl = when (atlasDistribution) {
     "play" -> providers.gradleProperty("ATLAS_PLAY_PRIVACY_POLICY_URL")
-        .orElse(providers.environmentVariable("ATLAS_PLAY_PRIVACY_POLICY_URL")).orNull.orEmpty()
+        .orElse(providers.environmentVariable("ATLAS_PLAY_PRIVACY_POLICY_URL"))
+        .orElse("https://absolutebelial.github.io/$atlasPlayApplicationId/privacy-policy.html").get()
     "play-preview" -> "https://example.invalid/deviceatlas-privacy"
     else -> ""
 }

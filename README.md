@@ -31,13 +31,13 @@ Play 版默认使用标准模式。侧载版可使用自动选择模式。两版
 .\gradlew.bat :app:testDebugUnitTest :app:assembleDebug
 ```
 
-Debug APK 输出到 `app/build/outputs/apk/debug/`，由 Android 构建工具使用本地调试密钥签名。默认侧载构建使用 `com.atlas.deviceinfo`。Play 构建使用 `-PatlasDistribution=play`，应用 ID 为 `com.lindsaymarshallwwsw.deviceatlas`，需要独立的 Play 上传密钥和公开 HTTPS 隐私政策地址。签名参数、AAB 验证和打包命令见 [Google Play 发版指南](docs/play-store/release.md)。功耗采样见 [测试说明](docs/qa/README.md)。
+Debug APK 输出到 `app/build/outputs/apk/debug/`，由 Android 构建工具使用本地调试密钥签名。默认侧载构建使用 `com.atlas.deviceinfo`。Play 构建使用 `-PatlasDistribution=play`，应用 ID 为 `io.github.absolutebelial.deviceatlas`，需要独立的 Play 上传密钥。签名参数、AAB 验证和打包命令见 [Google Play 发版指南](docs/play-store/release.md)。功耗采样见 [测试说明](docs/qa/README.md)。
 
 ## 隐私
 
 诊断数据主要用于本机显示和生成用户主动请求的报告。Play 版在用户确认检测后查询第三方 IP 服务并发起网络质量探测。侧载版进入网络页时可自动发起网络检测。Play 版使用前台定位权限，设备坐标在本机显示，用户选择地图操作时才交给地图应用。侧载版还可通过系统地理编码器查询位置名称。
 
-报告默认遮盖公网 IP，并将设备坐标舍入至小数点后两位。设备型号、城市和运营商仍可能出现在报告中，请在分享前检查内容。Play 版数据处理细节见 [隐私政策源稿](docs/play-store/privacy-policy.html)。
+报告默认遮盖公网 IP，并将设备坐标舍入至小数点后两位。设备型号、城市和运营商仍可能出现在报告中，请在分享前检查内容。Play 版数据处理细节见 [公开隐私政策](https://absolutebelial.github.io/io.github.absolutebelial.deviceatlas/privacy-policy.html)。
 
 ## 许可协议
 

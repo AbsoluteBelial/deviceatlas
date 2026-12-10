@@ -2,12 +2,12 @@
 
 ## 包名与安装
 
-Play 包名已设为 `com.lindsaymarshallwwsw.deviceatlas`，配置在 `app/build.gradle.kts` 的 `atlasPlayApplicationId`。在 Play Console 创建应用时核对账号和包名可用性。Google Play 包名一经登记便是永久标识。[创建应用与包名规则](https://support.google.com/googleplay/android-developer/answer/9859152)
+Play 包名已设为 `io.github.absolutebelial.deviceatlas`，配置在 `app/build.gradle.kts` 的 `atlasPlayApplicationId`。在 Play Console 创建应用时核对账号和包名可用性。Google Play 包名一经登记便是永久标识。[创建应用与包名规则](https://support.google.com/googleplay/android-developer/answer/9859152)
 
-Kotlin、AIDL、R8 和 Activity 的代码命名空间仍用 `com.atlas.deviceinfo`。Play 的 Shizuku authority 为 `com.lindsaymarshallwwsw.deviceatlas.shizuku`，由打包时的 `applicationId` 生成。Shizuku 绑定使用实际包名和现有类名。旧侧载包 `com.atlas.deviceinfo` 和新 Play 包可以同时安装，各自有独立的数据、权限、应用图标入口和签名。两个入口都显示 DeviceAtlas，可按包名在 ADB 核对。设备上原有设置和 Root 或 Shizuku 应用授权需在新包内重新配置。
+Kotlin、AIDL、R8 和 Activity 的代码命名空间仍用 `com.atlas.deviceinfo`。Play 的 Shizuku authority 为 `io.github.absolutebelial.deviceatlas.shizuku`，由打包时的 `applicationId` 生成。Shizuku 绑定使用实际包名和现有类名。旧侧载包 `com.atlas.deviceinfo` 和新 Play 包可以同时安装，各自有独立的数据、权限、应用图标入口和签名。两个入口都显示 DeviceAtlas，可按包名在 ADB 核对。设备上原有设置和 Root 或 Shizuku 应用授权需在新包内重新配置。
 
 ```powershell
-$playPackage = 'com.lindsaymarshallwwsw.deviceatlas'
+$playPackage = 'io.github.absolutebelial.deviceatlas'
 adb shell pm list packages --user 0 $playPackage
 adb shell pm list packages --user 10 $playPackage
 adb shell dumpsys package $playPackage | Select-String 'versionCode|versionName'
@@ -20,7 +20,7 @@ Play 测试包通过 Play 安装链接发给测试人员，本机亦可用 App B
 
 从 [隐私政策 HTML](privacy-policy.html) 或 [Markdown 源稿](privacy-policy.md) 开始，替换 `{{DEVELOPER_NAME}}`、`{{CONTACT_EMAIL}}`、`{{EFFECTIVE_DATE}}`。开发者名称与 Play 商店身份保持一致，邮箱使用可收件的地址。
 
-GitHub Pages 可直接托管 HTML。将填好的 `privacy-policy.html` 放在 Pages 发布分支根目录，并加入空的 `.nojekyll`。将 Pages 发布源设为该分支的根目录。部署后用无登录浏览器打开 `https://<owner>.github.io/<repo>/privacy-policy.html`，核对中英文锚点、日期和联系邮箱。把同一地址填入 Play Console「隐私政策」，并通过 `ATLAS_PLAY_PRIVACY_POLICY_URL` 注入构建，供应用设置内打开。[设置 GitHub Pages 发布源](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) · [Google Play 用户数据政策](https://support.google.com/googleplay/android-developer/answer/10144311)
+[DeviceAtlas 隐私政策](https://absolutebelial.github.io/io.github.absolutebelial.deviceatlas/privacy-policy.html) 由 GitHub Pages 的 `gh-pages` 分支根目录发布。Play 版默认在应用设置中打开该地址。将同一地址填写到 Play Console 的「隐私政策」字段。如需覆盖构建时的默认地址，可设置 `ATLAS_PLAY_PRIVACY_POLICY_URL`。更新页面后，用无登录浏览器核对中英文内容、日期和联系邮箱。[GitHub Pages 发布源](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) · [Google Play 用户数据政策](https://support.google.com/googleplay/android-developer/answer/10144311)
 
 ## 上传密钥与发版命令
 
@@ -35,7 +35,7 @@ Google Play 新应用默认使用 Google 生成并管理的应用签名密钥。
    & "$env:JAVA_HOME/bin/keytool.exe" -exportcert -rfc -keystore $uploadKey -alias deviceatlas-upload -file '<仓库外的绝对路径>/deviceatlas-upload-cert.pem'
    ```
 
-2. 通过本机 `~/.gradle/gradle.properties` 或进程环境变量注入 `ATLAS_PLAY_STORE_FILE`、`ATLAS_PLAY_STORE_PASSWORD`、`ATLAS_PLAY_KEY_ALIAS`、`ATLAS_PLAY_KEY_PASSWORD` 和 `ATLAS_PLAY_PRIVACY_POLICY_URL`。PKCS12 密钥密码通常与库密码相同。Windows 的 Gradle properties 路径可用正斜杠。将 SHA-256 从上传用公有证书抄到参数。Play 注册上传证书后，用 Console 的上传证书复核该值。
+2. 通过本机 `~/.gradle/gradle.properties` 或进程环境变量注入 `ATLAS_PLAY_STORE_FILE`、`ATLAS_PLAY_STORE_PASSWORD`、`ATLAS_PLAY_KEY_ALIAS` 和 `ATLAS_PLAY_KEY_PASSWORD`。PKCS12 密钥密码通常与库密码相同。Windows 的 Gradle properties 路径可用正斜杠。将 SHA-256 从上传用公有证书抄到参数。Play 注册上传证书后，用 Console 的上传证书复核该值。
 3. 使用 JDK 17、Android SDK 36、支持 `zipalign -P 16` 的 SDK Build Tools 35.0.0 或更新版本，以及官方 bundletool 独立 JAR。在项目根目录执行以下命令，默认包含单元测试。[bundletool 发布页](https://github.com/google/bundletool/releases) · [Android 16 KB 页大小](https://developer.android.com/guide/practices/page-sizes)
 
    ```powershell
